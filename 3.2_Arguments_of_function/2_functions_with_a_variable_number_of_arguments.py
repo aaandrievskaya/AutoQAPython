@@ -35,16 +35,16 @@ def greet(*args: str):
 
 # Список продуктов
 def print_products(*args):
-    products = [arg for arg in args if type(arg) == str and arg.isalnum() == True]
-    num = 1
-    if len(products) == 0:
-        print('Нет продуктов')
-    else:
-        for item in products:
-            print(f'{num}) {item}')
-            num += 1
+    list_res = [item for item in args if type(item) == str and item]
 
-# print_products('хлеб', 'хлеб', '0')
+    if not list_res:
+        print('Нет продуктов')
+
+    for i in range(len(list_res)):
+        print(f'{i+1}) {list_res[i]}')
+
+
+print_products('хлеб', 'хлеб', '0')
 
 # Именованные аргументы
 def info_kwargs(**kwargs):
@@ -52,5 +52,5 @@ def info_kwargs(**kwargs):
     for k in sorted_k:
         print(f'{k}: {kwargs[k]}')
 
-info_kwargs(items=[1, 2], active=True, note=None)
-info_kwargs()
+# info_kwargs(items=[1, 2], active=True, note=None)
+# info_kwargs()
