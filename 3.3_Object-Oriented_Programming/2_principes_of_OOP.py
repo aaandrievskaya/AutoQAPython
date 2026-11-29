@@ -30,20 +30,20 @@ class Wallet:
 
 # 2. Сотрудник и менеджер 👩‍💼
 class Employee:
-    def __init__(self, name, sallary):
+    def __init__(self, name, salary):
         self.name = name
-        self.sallary = sallary
+        self.salary = salary
 
     def get_payment(self):
-        return self.sallary
+        return self.salary
 
 class Manager(Employee):
-    def __init__(self, name, sallary, bonus):
-        super().__init__(name,sallary)
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
         self.bonus = bonus
 
     def get_payment(self):
-        return self.sallary + self.bonus
+        return self.salary + self.bonus
 
 # manager = Manager('Борис', 60000, 0)
 
@@ -141,7 +141,7 @@ class CourierDelivery:
     def calculate(self, subtotal):
         if subtotal >= 1000:
             return 0
-        elif 1000 > subtotal > 0:
+        elif 1000 > subtotal >= 0:
             return 200
 
 class Order:
