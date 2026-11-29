@@ -14,13 +14,14 @@ def is_valid_triangle(side1, side2, side3):
 def is_palindrome(text):
     symbols = []
     for i in text:
-        if i.isalpha():
+        if i.isalnum():
             symbols.append(i.lower())
     return symbols == symbols[::-1]
 
-# print(is_palindrome('А роза упала на лапу Азора.'))
-# print(is_palindrome('Gabler Ruby - burrel bag!'))
-# print(is_palindrome('BEEGEEK'))
+print(is_palindrome('А роза упала на лапу Азора.'))
+print(is_palindrome('Gabler Ruby - burrel bag!'))
+print(is_palindrome('BEEGEEK'))
+print(is_palindrome('1a2'))
 
 # Ровно в одном
 def is_one_away(word1, word2):

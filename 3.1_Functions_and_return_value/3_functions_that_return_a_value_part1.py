@@ -56,14 +56,19 @@ def merge(list1, list2):
 def quick_merge():
     n = int(input())
     req = [input() for _ in range(n)]
-    
-    list1 = [int(i) for i in req[0].split()]
-    list2 = [int(i) for i in req[1].split()]
 
-    for item in range(1, len(req)-1): 
-        list1 = merge(list1, list2)
-        list2 = [int(i) for i in req[item+1].split()]
+    list1 = [int(i) for i in req[0].split()]
+
+    if n < 2:
+        return list1
+    else:
+        list2 = [int(i) for i in req[1].split()]
+
+        for item in range(1, n-1): 
+            list1 = merge(list1, list2)
+            list2 = [int(i) for i in req[item+1].split()]
         
     return merge(list1, list2)
 
-print(*quick_merge())
+if __name__ == '__main__':
+    print(*quick_merge())

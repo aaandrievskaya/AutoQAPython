@@ -107,12 +107,19 @@ def print_product_list(product_list):
     to_shop = {}
     for item in product_list:
         if item in dict_emoji:
-            to_shop.setdefault(dict_emoji[item], +1)
+            emoji = dict_emoji[item]
+            if emoji not in to_shop:
+                to_shop[emoji] = 1
+            else:
+                to_shop[emoji] += 1
         else:
-            to_shop.setdefault(item, +1)
+            if item not in to_shop:
+                to_shop[item] = 1
+            else:
+                to_shop[item] += 1
     print(to_shop)
 
-# print_product_list(['яблоко', 'хлеб', 'яблоко', 'молоко', 'хлеб'])
+print_product_list(['яблоко', 'хлеб', 'яблоко', 'молоко', 'хлеб'])
 
 # Собери слово
 def scrabble(letters, word):
@@ -143,9 +150,9 @@ def bank(operation, id, amount):
     elif operation == 'show balance': 
         print(clients[id])
 
-bank('top up', 'anna', 500)
-bank('top up', 'boris', 200)
-bank('pay', 'anna', 150)
-bank('show balance', 'boris', None)
-bank('show balance', 'anna', None)
+# bank('top up', 'anna', 500)
+# bank('top up', 'boris', 200)
+# bank('pay', 'anna', 150)
+# bank('show balance', 'boris', None)
+# bank('show balance', 'anna', None)
 
